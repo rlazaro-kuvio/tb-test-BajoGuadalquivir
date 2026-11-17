@@ -159,7 +159,7 @@
       },
       "configuration" : {
         "msgCount" : 0,
-        "periodInSeconds" : 5,
+        "periodInSeconds" : 1800,
         "scriptLang" : "JS",
         "jsScript" : "return { msg: {}, metadata: {}, msgType: \"FG_TICK\" };",
         "tbelScript" : "return { msg: {}, metadata: {}, msgType: \"FG_TICK\" };",
