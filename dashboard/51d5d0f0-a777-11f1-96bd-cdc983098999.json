@@ -1605,6 +1605,14 @@
                 "settings" : { },
                 "_hash" : 0.7838088947638534,
                 "decimals" : 0
+              }, {
+                "name" : "type",
+                "type" : "entityField",
+                "label" : "Tipo",
+                "color" : "#f44336",
+                "settings" : { },
+                "_hash" : 0.8578817687735062,
+                "decimals" : 0
               } ],
               "alarmFilterConfig" : {
                 "statusList" : [ "ACTIVE" ]
