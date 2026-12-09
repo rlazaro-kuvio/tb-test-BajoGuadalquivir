@@ -32776,53 +32776,6 @@
           "col" : 0,
           "id" : "dc7c4cb7-8aef-ab16-1a5a-57d0c5302fdc"
         },
-        "1503855b-f90d-270d-aa0f-a7d8d851c302" : {
-          "typeFullFqn" : "tenant.kuvio_video_tutorial",
-          "type" : "static",
-          "sizeX" : 1,
-          "sizeY" : 1,
-          "config" : {
-            "datasources" : [ {
-              "type" : "static",
-              "name" : "function",
-              "dataKeys" : [ {
-                "name" : "f(x)",
-                "type" : "function",
-                "label" : "Random",
-                "color" : "#2196f3",
-                "settings" : { },
-                "_hash" : 0.154793,
-                "funcBody" : "return 0;"
-              } ]
-            } ],
-            "timewindow" : {
-              "realtime" : {
-                "timewindowMs" : 60000
-              }
-            },
-            "showTitle" : false,
-            "backgroundColor" : "rgba(0,0,0,0)",
-            "color" : "rgba(0, 0, 0, 0.87)",
-            "padding" : "0px",
-            "settings" : { },
-            "title" : "Vídeo tutorial",
-            "dropShadow" : false,
-            "enableFullscreen" : false,
-            "enableDataExport" : false,
-            "margin" : "0px",
-            "borderRadius" : "0px",
-            "widgetStyle" : { },
-            "widgetCss" : "",
-            "pageSize" : 1024,
-            "noDataDisplayMessage" : "",
-            "showTitleIcon" : false,
-            "showLegend" : false,
-            "actions" : { }
-          },
-          "row" : 0,
-          "col" : 0,
-          "id" : "1503855b-f90d-270d-aa0f-a7d8d851c302"
-        },
         "8a02d5ec-e12d-fb9d-86ac-bd6acc9560a0" : {
           "typeFullFqn" : "tenant.kuvio_video_tutorial",
           "type" : "static",
@@ -45807,16 +45760,10 @@
                   "col" : 0
                 },
                 "fddbacd0-06cb-4bce-a80a-c64a6c9d1d83" : {
-                  "sizeX" : 23,
+                  "sizeX" : 24,
                   "sizeY" : 2,
                   "row" : 0,
                   "col" : 0
-                },
-                "1503855b-f90d-270d-aa0f-a7d8d851c302" : {
-                  "sizeX" : 1,
-                  "sizeY" : 1,
-                  "row" : 0,
-                  "col" : 23
                 }
               },
               "gridSettings" : {
