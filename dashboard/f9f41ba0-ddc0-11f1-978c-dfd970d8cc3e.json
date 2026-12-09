@@ -45807,7 +45807,7 @@
                   "col" : 0
                 },
                 "fddbacd0-06cb-4bce-a80a-c64a6c9d1d83" : {
-                  "sizeX" : 24,
+                  "sizeX" : 23,
                   "sizeY" : 2,
                   "row" : 0,
                   "col" : 0
@@ -45815,8 +45815,8 @@
                 "1503855b-f90d-270d-aa0f-a7d8d851c302" : {
                   "sizeX" : 1,
                   "sizeY" : 1,
-                  "row" : 14,
-                  "col" : 0
+                  "row" : 0,
+                  "col" : 23
                 }
               },
               "gridSettings" : {
