@@ -45828,7 +45828,7 @@
                 "backgroundSizeMode" : "100%",
                 "minColumns" : 24,
                 "viewFormat" : "grid",
-                "autoFillHeight" : false,
+                "autoFillHeight" : true,
                 "rowHeight" : 70,
                 "backgroundImageUrl" : "tb-image;/api/images/tenant/agro.png",
                 "mobileAutoFillHeight" : false,
