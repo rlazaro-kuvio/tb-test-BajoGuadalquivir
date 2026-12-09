@@ -45755,13 +45755,13 @@
               "widgets" : {
                 "8056484d-dba3-f0f3-031a-651b435575d4" : {
                   "sizeX" : 24,
-                  "sizeY" : 12,
-                  "row" : 2,
+                  "sizeY" : 13,
+                  "row" : 1,
                   "col" : 0
                 },
                 "fddbacd0-06cb-4bce-a80a-c64a6c9d1d83" : {
                   "sizeX" : 24,
-                  "sizeY" : 2,
+                  "sizeY" : 1,
                   "row" : 0,
                   "col" : 0
                 }
