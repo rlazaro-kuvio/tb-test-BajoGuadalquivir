@@ -45183,7 +45183,7 @@
             },
             "title" : "Time series chart",
             "dropShadow" : true,
-            "enableFullscreen" : true,
+            "enableFullscreen" : false,
             "titleStyle" : null,
             "mobileHeight" : null,
             "configMode" : "advanced",
@@ -45194,14 +45194,18 @@
                 "icon" : "more_horiz",
                 "buttonColor" : "rgba(0, 0, 0, 0.87)",
                 "customButtonStyle" : { },
-                "useShowWidgetActionFunction" : null,
-                "showWidgetActionFunction" : "return true;",
+                "useShowWidgetActionFunction" : true,
+                "showWidgetActionFunction" : "return false;",
                 "type" : "openDashboardState",
                 "targetDashboardStateId" : "modificar_caudal_diario_hoy___copiar_1",
                 "setEntityId" : true,
                 "stateEntityParamName" : null,
                 "openRightLayout" : false,
-                "openInSeparateDialog" : false,
+                "dialogTitle" : "",
+                "dialogHideDashboardToolbar" : true,
+                "dialogWidth" : 77,
+                "dialogHeight" : 95,
+                "openInSeparateDialog" : true,
                 "openInPopover" : false,
                 "id" : "b1143343-aa6d-c3f9-9067-209f4f555d0e"
               }, {
@@ -45210,14 +45214,18 @@
                 "icon" : "more_horiz",
                 "buttonColor" : "rgba(0, 0, 0, 0.87)",
                 "customButtonStyle" : { },
-                "useShowWidgetActionFunction" : null,
-                "showWidgetActionFunction" : "return true;",
+                "useShowWidgetActionFunction" : true,
+                "showWidgetActionFunction" : "return false;",
                 "type" : "openDashboardState",
                 "targetDashboardStateId" : "modificar_caudal_diario",
                 "setEntityId" : true,
                 "stateEntityParamName" : null,
                 "openRightLayout" : false,
-                "openInSeparateDialog" : false,
+                "dialogTitle" : "",
+                "dialogHideDashboardToolbar" : true,
+                "dialogWidth" : 77,
+                "dialogHeight" : 95,
+                "openInSeparateDialog" : true,
                 "openInPopover" : false,
                 "id" : "8b77eec5-413d-cc45-278d-dcb4c73c6157"
               } ]
@@ -45262,13 +45270,13 @@
             "margin" : "0px",
             "borderRadius" : "0px",
             "iconSize" : "0px",
-            "enableDataExport" : true
+            "enableDataExport" : false
           },
           "row" : 0,
           "col" : 0,
           "id" : "e3250605-b0f7-4f4f-62e4-5966dcd76191"
         },
-        "7176a5d0-5c4b-05a9-da83-1d1ad6d1a65a" : {
+        "86112632-2be9-c674-cf08-b29f7dbfc806" : {
           "typeFullFqn" : "tenant.selector_dia_riego",
           "type" : "timeseries",
           "sizeX" : 8,
@@ -45570,7 +45578,7 @@
             },
             "title" : "Time series chart",
             "dropShadow" : true,
-            "enableFullscreen" : true,
+            "enableFullscreen" : false,
             "titleStyle" : null,
             "mobileHeight" : null,
             "configMode" : "advanced",
@@ -45581,14 +45589,18 @@
                 "icon" : "more_horiz",
                 "buttonColor" : "rgba(0, 0, 0, 0.87)",
                 "customButtonStyle" : { },
-                "useShowWidgetActionFunction" : null,
-                "showWidgetActionFunction" : "return true;",
+                "useShowWidgetActionFunction" : true,
+                "showWidgetActionFunction" : "return false;",
                 "type" : "openDashboardState",
                 "targetDashboardStateId" : "modificar_caudal_diario_hoy___copiar_1",
                 "setEntityId" : true,
                 "stateEntityParamName" : null,
                 "openRightLayout" : false,
-                "openInSeparateDialog" : false,
+                "dialogTitle" : "",
+                "dialogHideDashboardToolbar" : true,
+                "dialogWidth" : 77,
+                "dialogHeight" : 95,
+                "openInSeparateDialog" : true,
                 "openInPopover" : false,
                 "id" : "b1143343-aa6d-c3f9-9067-209f4f555d0e"
               }, {
@@ -45597,14 +45609,18 @@
                 "icon" : "more_horiz",
                 "buttonColor" : "rgba(0, 0, 0, 0.87)",
                 "customButtonStyle" : { },
-                "useShowWidgetActionFunction" : null,
-                "showWidgetActionFunction" : "return true;",
+                "useShowWidgetActionFunction" : true,
+                "showWidgetActionFunction" : "return false;",
                 "type" : "openDashboardState",
                 "targetDashboardStateId" : "modificar_caudal_diario",
                 "setEntityId" : true,
                 "stateEntityParamName" : null,
                 "openRightLayout" : false,
-                "openInSeparateDialog" : false,
+                "dialogTitle" : "",
+                "dialogHideDashboardToolbar" : true,
+                "dialogWidth" : 77,
+                "dialogHeight" : 95,
+                "openInSeparateDialog" : true,
                 "openInPopover" : false,
                 "id" : "8b77eec5-413d-cc45-278d-dcb4c73c6157"
               } ]
@@ -45649,11 +45665,11 @@
             "margin" : "0px",
             "borderRadius" : "0px",
             "iconSize" : "0px",
-            "enableDataExport" : true
+            "enableDataExport" : false
           },
           "row" : 0,
           "col" : 0,
-          "id" : "7176a5d0-5c4b-05a9-da83-1d1ad6d1a65a"
+          "id" : "86112632-2be9-c674-cf08-b29f7dbfc806"
         }
       },
       "states" : {
@@ -45938,7 +45954,7 @@
                   "row" : 0,
                   "col" : 0
                 },
-                "7176a5d0-5c4b-05a9-da83-1d1ad6d1a65a" : {
+                "86112632-2be9-c674-cf08-b29f7dbfc806" : {
                   "sizeX" : 7,
                   "sizeY" : 2,
                   "mobileHeight" : null,
@@ -48990,8 +49006,8 @@
         "history" : {
           "historyType" : 1,
           "fixedTimewindow" : {
-            "startTimeMs" : 1791496800000,
-            "endTimeMs" : 1791583201000
+            "startTimeMs" : 1796684400000,
+            "endTimeMs" : 1796770800000
           },
           "interval" : 1210000,
           "hideInterval" : false,
