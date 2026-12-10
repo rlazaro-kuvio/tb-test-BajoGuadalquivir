@@ -27,6 +27,14 @@
                 "settings" : { },
                 "_hash" : 0.22210449337032978,
                 "decimals" : 0
+              }, {
+                "name" : "caudal_medio_diario",
+                "type" : "timeseries",
+                "label" : "caudal_medio_diario",
+                "color" : "#4caf50",
+                "settings" : { },
+                "_hash" : 0.18961196669470604,
+                "decimals" : 0
               } ],
               "alarmFilterConfig" : {
                 "statusList" : [ "ACTIVE" ]
@@ -37,7 +45,7 @@
               "hideAggregation" : false,
               "hideAggInterval" : false,
               "hideTimezone" : false,
-              "selectedTab" : 0,
+              "selectedTab" : 1,
               "realtime" : {
                 "realtimeType" : 0,
                 "interval" : 1000,
@@ -48,10 +56,13 @@
                 "hideQuickInterval" : false
               },
               "history" : {
-                "historyType" : 0,
+                "historyType" : 1,
                 "interval" : 1000,
-                "timewindowMs" : 60000,
-                "fixedTimewindow" : null,
+                "timewindowMs" : 2592000000,
+                "fixedTimewindow" : {
+                  "startTimeMs" : 1780343700000,
+                  "endTimeMs" : 1790719200000
+                },
                 "quickInterval" : "CURRENT_DAY",
                 "hideInterval" : false,
                 "hideLastInterval" : false,
