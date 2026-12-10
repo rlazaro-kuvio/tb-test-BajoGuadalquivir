@@ -92,14 +92,14 @@
               "widgets" : {
                 "0543a87b-ab0a-4c27-a36f-bace729fe4fe" : {
                   "sizeX" : 24,
-                  "sizeY" : 16,
+                  "sizeY" : 6,
                   "row" : 0,
                   "col" : 0
                 },
                 "e27548aa-631c-4556-b515-a4f2b68b9382" : {
                   "sizeX" : 24,
                   "sizeY" : 7,
-                  "row" : 16,
+                  "row" : 6,
                   "col" : 0
                 }
               },
