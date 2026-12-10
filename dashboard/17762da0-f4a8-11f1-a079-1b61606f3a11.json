@@ -48692,14 +48692,14 @@
               "widgets" : {
                 "bd2d06e9-37f2-4f54-8ace-f092b3693a3d" : {
                   "sizeX" : 24,
-                  "sizeY" : 16,
+                  "sizeY" : 6,
                   "row" : 0,
                   "col" : 0
                 },
                 "0fd1e3f0-ef82-4fc0-a537-2de1e77a1758" : {
                   "sizeX" : 24,
                   "sizeY" : 7,
-                  "row" : 16,
+                  "row" : 6,
                   "col" : 0
                 }
               },
