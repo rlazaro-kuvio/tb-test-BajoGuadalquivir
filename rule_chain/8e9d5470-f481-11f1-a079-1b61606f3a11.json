@@ -7,7 +7,10 @@
     "configuration" : null,
     "debugMode" : false,
     "externalId" : null,
-    "firstRuleNodeId" : null,
+    "firstRuleNodeId" : {
+      "entityType" : "RULE_NODE",
+      "id" : "8eb71e00-f481-11f1-a079-1b61606f3a11"
+    },
     "id" : {
       "entityType" : "RULE_CHAIN",
       "id" : "8e9d5470-f481-11f1-a079-1b61606f3a11"
@@ -17,9 +20,456 @@
     "type" : "CORE"
   },
   "metaData" : {
-    "connections" : null,
-    "firstNodeIndex" : null,
-    "nodes" : [ ],
+    "connections" : [ {
+      "fromIndex" : 0,
+      "toIndex" : 1,
+      "type" : "Post telemetry"
+    }, {
+      "fromIndex" : 1,
+      "toIndex" : 2,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 2,
+      "toIndex" : 3,
+      "type" : "True"
+    }, {
+      "fromIndex" : 3,
+      "toIndex" : 4,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 4,
+      "toIndex" : 5,
+      "type" : "Failure"
+    }, {
+      "fromIndex" : 4,
+      "toIndex" : 5,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 5,
+      "toIndex" : 6,
+      "type" : "Failure"
+    }, {
+      "fromIndex" : 5,
+      "toIndex" : 6,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 6,
+      "toIndex" : 7,
+      "type" : "Failure"
+    }, {
+      "fromIndex" : 6,
+      "toIndex" : 7,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 7,
+      "toIndex" : 9,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 7,
+      "toIndex" : 10,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 9,
+      "toIndex" : 8,
+      "type" : "Success"
+    }, {
+      "fromIndex" : 10,
+      "toIndex" : 11,
+      "type" : "Success"
+    } ],
+    "firstNodeIndex" : 0,
+    "nodes" : [ {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 280,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "version" : 0
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb71e00-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Tipo de mensaje",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbMsgTypeSwitchNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "El sensor (nivel o compuerta) está relacionado con su balsa: Balsa --Mide--> sensor. A partir de aquí el originador es la Balsa.",
+        "layoutX" : 520,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "originatorSource" : "RELATED",
+        "preserveOriginatorIfCustomer" : false,
+        "entityType" : null,
+        "entityNamePattern" : null,
+        "relationsQuery" : {
+          "direction" : "TO",
+          "maxLevel" : 1,
+          "filters" : [ {
+            "relationType" : "Mide",
+            "entityTypes" : [ "ASSET" ],
+            "negate" : false
+          } ],
+          "fetchLastLevelOnly" : false
+        }
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb71e01-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Pasar a la Balsa (relación Mide)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 760,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "return msg.nivel_m !== undefined || msg.apertura_df1_pct !== undefined || msg.apertura_df2_pct !== undefined;",
+        "tbelScript" : "return true;"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb71e02-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "¿Trae nivel o apertura?",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.filter.TbJsFilterNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "Se lee ANTES de guardar, así 'nivel_m' es el anterior y sirve para la velocidad de subida.",
+        "layoutX" : 1000,
+        "layoutY" : 150
+      },
+      "configuration" : {
+        "tellFailureIfAbsent" : false,
+        "fetchTo" : "METADATA",
+        "clientAttributeNames" : [ ],
+        "sharedAttributeNames" : [ ],
+        "serverAttributeNames" : [ "curva_embalse", "curva_aliviadero", "curva_desague_fondo", "escalado_apertura", "cotas_interes", "acum_balance" ],
+        "latestTsKeyNames" : [ "nivel_m", "apertura_df1_pct", "apertura_df2_pct" ],
+        "getLatestValueWithTs" : true
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb71e03-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Curvas y últimos valores de la balsa",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.metadata.TbGetAttributesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "caudal_Sum (L/s) del grupo de riego relacionado con la balsa por 'GrupoBombeo'. Si no hay relación o dato, sigue igual (sale SIN_BOMBEO en el flag).",
+        "layoutX" : 1050,
+        "layoutY" : 300
+      },
+      "configuration" : {
+        "relationsQuery" : {
+          "direction" : "FROM",
+          "maxLevel" : 1,
+          "filters" : [ {
+            "relationType" : "GrupoBombeo",
+            "entityTypes" : [ "ASSET" ],
+            "negate" : false
+          } ],
+          "fetchLastLevelOnly" : false
+        },
+        "dataToFetch" : "LATEST_TELEMETRY",
+        "dataMapping" : {
+          "caudal_Sum" : "q_bombeo_ls"
+        },
+        "fetchTo" : "METADATA"
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb71e04-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Caudal grupo Bombeo",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.metadata.TbGetRelatedAttributeNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "caudal_Sum (L/s) del grupo de riego relacionado con la balsa por 'GrupoDesembalse'. Si no hay relación o dato, sigue igual (sale SIN_BOMBEO en el flag).",
+        "layoutX" : 1050,
+        "layoutY" : 420
+      },
+      "configuration" : {
+        "relationsQuery" : {
+          "direction" : "FROM",
+          "maxLevel" : 1,
+          "filters" : [ {
+            "relationType" : "GrupoDesembalse",
+            "entityTypes" : [ "ASSET" ],
+            "negate" : false
+          } ],
+          "fetchLastLevelOnly" : false
+        },
+        "dataToFetch" : "LATEST_TELEMETRY",
+        "dataMapping" : {
+          "caudal_Sum" : "q_desembalse_ls"
+        },
+        "fetchTo" : "METADATA"
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb71e05-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Caudal grupo Desembalse",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.metadata.TbGetRelatedAttributeNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "caudal_Sum (L/s) del grupo de riego relacionado con la balsa por 'GrupoEco'. Si no hay relación o dato, sigue igual (sale SIN_BOMBEO en el flag).",
+        "layoutX" : 1050,
+        "layoutY" : 540
+      },
+      "configuration" : {
+        "relationsQuery" : {
+          "direction" : "FROM",
+          "maxLevel" : 1,
+          "filters" : [ {
+            "relationType" : "GrupoEco",
+            "entityTypes" : [ "ASSET" ],
+            "negate" : false
+          } ],
+          "fetchLastLevelOnly" : false
+        },
+        "dataToFetch" : "LATEST_TELEMETRY",
+        "dataMapping" : {
+          "caudal_Sum" : "q_eco_ls"
+        },
+        "fetchTo" : "METADATA"
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb71e06-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Caudal grupo Eco",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.metadata.TbGetRelatedAttributeNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "PRESAS-05 (librería de curvas) + PRESAS-07 (cálculo) + PRESAS-08 (volúmenes del día de balance 08:00-08:00).",
+        "layoutX" : 1350,
+        "layoutY" : 420
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "// =====================================================================\n// PRESAS-05 · Librería de curvas de las balsas (CRBG)          v1.0\n// ---------------------------------------------------------------------\n// Para pegar AL PRINCIPIO de un nodo \"Script\" (transformación) de la\n// cadena de reglas. Solo JavaScript ES5 (var, function), sin librerías.\n//\n// Recibe las curvas tal como están en los atributos de la balsa\n// (curva_embalse, curva_aliviadero, curva_desague_fondo, escalado_apertura;\n// ver PRESAS-04) y calcula:\n//   PC.volumen(curvaEmbalse, nivel)              -> m3\n//   PC.superficie(curvaEmbalse, nivel)           -> m2\n//   PC.nivelDesdeVolumen(curvaEmbalse, volumen)  -> m (inversa)\n//   PC.qAliviadero(curvaAliviadero, nivel)       -> m3/s\n//   PC.qDesagueFondo(curvaDF, escalado, nivel, aperturaPct) -> m3/s (UN desagüe)\n//\n// Cada función devuelve { valor: número, flags: [códigos] }.\n// Reglas (PRESAS-05):\n//   - Fuera de la tabla NO se extrapola: se satura al extremo y se marca\n//     FUERA_RANGO_BAJO / FUERA_RANGO_ALTO.\n//   - Por encima de la cota medida en la batimetría: SOBRE_COTA_MEDIDA.\n//   - Por debajo del umbral del aliviadero: Q = 0 (sin flag, es lo normal).\n//   - Compuerta cerrada (apertura 0): Q = 0.\n//   - Dato de entrada no válido (null, texto, NaN): valor null + SIN_DATO.\n// PC.flagCalidad(lista de resultados) junta los flags en un texto (\"OK\"\n// si no hay ninguno) para guardarlo como telemetría flag_calidad.\n// =====================================================================\nvar PC = (function () {\n\n    function num(x) {\n        if (x === null || x === undefined || x === \"\") { return NaN; }\n        var n = (typeof x === \"number\") ? x : parseFloat(String(x).replace(\",\", \".\"));\n        return isFinite(n) ? n : NaN;\n    }\n    function parse(v) {\n        if (typeof v === \"string\") { try { return JSON.parse(v); } catch (e) { return null; } }\n        return v;\n    }\n    function res(valor, flags) { return { valor: valor, flags: flags || [] }; }\n\n    // Interpolación lineal 1D con saturación. xs creciente.\n    function interp1(xs, ys, x) {\n        var n = xs.length, flags = [];\n        if (isNaN(x)) { return res(null, [\"SIN_DATO\"]); }\n        if (x <= xs[0]) {\n            if (x < xs[0]) { flags.push(\"FUERA_RANGO_BAJO\"); }\n            return res(ys[0], flags);\n        }\n        if (x >= xs[n - 1]) {\n            if (x > xs[n - 1]) { flags.push(\"FUERA_RANGO_ALTO\"); }\n            return res(ys[n - 1], flags);\n        }\n        // búsqueda binaria del tramo\n        var lo = 0, hi = n - 1;\n        while (hi - lo > 1) {\n            var mid = (lo + hi) >> 1;\n            if (xs[mid] <= x) { lo = mid; } else { hi = mid; }\n        }\n        if (x === xs[lo]) { return res(ys[lo], flags); }\n        var t = (x - xs[lo]) / (xs[hi] - xs[lo]);\n        return res(ys[lo] + t * (ys[hi] - ys[lo]), flags);\n    }\n\n    function marcarMedido(curva, nivel, r) {\n        var hm = num(curva.medido_hasta_cota);\n        if (!isNaN(hm) && nivel > hm) { r.flags.push(\"SOBRE_COTA_MEDIDA\"); }\n        return r;\n    }\n\n    function volumen(curvaEmbalse, nivel) {\n        var c = parse(curvaEmbalse); nivel = num(nivel);\n        if (!c || !c.cota || !c.volumen_m3) { return res(null, [\"SIN_CURVA\"]); }\n        var r = interp1(c.cota, c.volumen_m3, nivel);\n        return r.valor === null ? r : marcarMedido(c, nivel, r);\n    }\n\n    function superficie(curvaEmbalse, nivel) {\n        var c = parse(curvaEmbalse); nivel = num(nivel);\n        if (!c || !c.cota || !c.superficie_m2) { return res(null, [\"SIN_CURVA\"]); }\n        var r = interp1(c.cota, c.superficie_m2, nivel);\n        return r.valor === null ? r : marcarMedido(c, nivel, r);\n    }\n\n    function nivelDesdeVolumen(curvaEmbalse, vol) {\n        var c = parse(curvaEmbalse); vol = num(vol);\n        if (!c || !c.cota || !c.volumen_m3) { return res(null, [\"SIN_CURVA\"]); }\n        var r = interp1(c.volumen_m3, c.cota, vol);\n        return r.valor === null ? r : marcarMedido(c, r.valor, r);\n    }\n\n    function qAliviadero(curvaAliviadero, nivel) {\n        var c = parse(curvaAliviadero); nivel = num(nivel);\n        if (!c || !c.cota || !c.caudal_m3s) { return res(null, [\"SIN_CURVA\"]); }\n        if (isNaN(nivel)) { return res(null, [\"SIN_DATO\"]); }\n        if (nivel <= c.cota[0]) { return res(0, []); }          // bajo el umbral: no vierte\n        return interp1(c.cota, c.caudal_m3s, nivel);\n    }\n\n    // Factor por apertura (Restinga / Rosario): lineal a/100 o forma de La Gitana\n    function factorApertura(escalado, a) {\n        var e = parse(escalado) || {};\n        var metodo = e.metodo_activo || e.metodo_por_defecto || \"lineal\";\n        if (metodo === \"forma_gitana\" && e.apertura_pct && e.forma) {\n            return interp1(e.apertura_pct, e.forma, a).valor;\n        }\n        return a / 100;\n    }\n\n    // Caudal de UN desagüe de fondo. aperturaPct 0..100.\n    function qDesagueFondo(curvaDF, escalado, nivel, aperturaPct) {\n        var c = parse(curvaDF); nivel = num(nivel); var a = num(aperturaPct);\n        if (!c || !c.cota || !c.caudal_m3s) { return res(null, [\"SIN_CURVA\"]); }\n        if (isNaN(nivel) || isNaN(a)) { return res(null, [\"SIN_DATO\"]); }\n        var flags = [];\n        if (a < 0) { a = 0; flags.push(\"APERTURA_FUERA_RANGO\"); }\n        if (a > 100) { a = 100; flags.push(\"APERTURA_FUERA_RANGO\"); }\n        if (a === 0) { return res(0, flags); }                  // compuerta cerrada\n\n        if (c.tipo === \"2D\") {\n            // Bilineal: cota x apertura. Entre 0 % y la primera apertura de la\n            // tabla se interpola hacia Q = 0 (compuerta cerrada), no se extrapola.\n            var cotas = c.cota, aps = c.apertura_pct, Q = c.caudal_m3s;\n            var rc = interp1(cotas, cotas.map(function (_, i) { return i; }), nivel);\n            flags = flags.concat(rc.flags);\n            var fi = rc.valor, i0 = Math.floor(fi), i1 = Math.min(i0 + 1, cotas.length - 1), ti = fi - i0;\n            var qEnApertura = function (fila) {\n                if (a <= aps[0]) { return fila[0] * (a / aps[0]); }\n                return interp1(aps, fila, a).valor;\n            };\n            var q0 = qEnApertura(Q[i0]), q1 = qEnApertura(Q[i1]);\n            return res(q0 + ti * (q1 - q0), flags);\n        }\n        // 1D: curva al 100 % por factor de apertura\n        var r = interp1(c.cota, c.caudal_m3s, nivel);\n        return res(r.valor * factorApertura(escalado, a), flags.concat(r.flags));\n    }\n\n    function flagCalidad(resultados) {\n        var vistos = {}, lista = [];\n        for (var i = 0; i < resultados.length; i++) {\n            var f = (resultados[i] && resultados[i].flags) || [];\n            for (var j = 0; j < f.length; j++) {\n                if (!vistos[f[j]]) { vistos[f[j]] = true; lista.push(f[j]); }\n            }\n        }\n        return lista.length ? lista.join(\",\") : \"OK\";\n    }\n\n    return {\n        version: \"1.0\",\n        interp1: interp1, volumen: volumen, superficie: superficie,\n        nivelDesdeVolumen: nivelDesdeVolumen, qAliviadero: qAliviadero,\n        qDesagueFondo: qDesagueFondo, factorApertura: factorApertura,\n        flagCalidad: flagCalidad\n    };\n})();\n// ======================= fin librería PRESAS-05 =======================\n\n// =====================================================================\n// PRESAS-08 · Volúmenes del día de balance (integración de caudales)  v1.0\n// Se ejecuta DESPUÉS del cálculo de PRESAS-07, en el mismo nodo.\n// Integra por trapecios cada caudal (m3/s) entre la lectura anterior y la\n// actual; el día de balance va de 08:00 a 08:00 (hora de Madrid) y se\n// etiqueta con la fecha del corte (el día que termina a las 08:00).\n// Estado en el atributo de servidor \"acum_balance\" (lo lee el nodo de atributos).\n// Salida: telemetría con los acumulados del día en curso y, al cruzar las\n// 08:00, el total del día cerrado guardado con ts = 08:00 del corte.\n// =====================================================================\nvar AB = (function () {\n    var CLAVES = [\"q_aliviadero_m3s\", \"q_df1_m3s\", \"q_df2_m3s\", \"q_bombeo_m3s\", \"q_desembalse_m3s\", \"q_eco_m3s\"];\n    var NOMBRE = { q_aliviadero_m3s: \"aliviadero\", q_df1_m3s: \"df1\", q_df2_m3s: \"df2\",\n                   q_bombeo_m3s: \"bombeo\", q_desembalse_m3s: \"desembalse\", q_eco_m3s: \"eco\" };\n    var MAX_DT_MS = 3600000;  // un hueco de más de 1 h no se integra\n    var HORA_CORTE = 8;\n\n    function madridOffsetMs(t) {\n        function lastSundayUtc1(y, m) {\n            var last = new Date(Date.UTC(y, m + 1, 0));\n            return Date.UTC(y, m, last.getUTCDate() - last.getUTCDay(), 1, 0, 0);\n        }\n        var y = new Date(t).getUTCFullYear();\n        return (t >= lastSundayUtc1(y, 2) && t < lastSundayUtc1(y, 9)) ? 7200000 : 3600000;\n    }\n    function pad(n) { return (n < 10 ? \"0\" : \"\") + n; }\n    // Próximo corte (08:00 Madrid) estrictamente posterior a t, y su fecha\n    function siguienteCorte(t) {\n        var off = madridOffsetMs(t), d = new Date(t + off);\n        var c = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), HORA_CORTE, 0, 0);\n        if (c <= t + off) { c += 86400000; }\n        var cu = c - madridOffsetMs(c - off);   // a UTC\n        var dl = new Date(c);\n        return { ts: cu, fecha: dl.getUTCFullYear() + \"-\" + pad(dl.getUTCMonth() + 1) + \"-\" + pad(dl.getUTCDate()) };\n    }\n    function nuevoDia(fecha) { var v = {}; for (var i = 0; i < CLAVES.length; i++) { v[CLAVES[i]] = 0; } return { fecha: fecha, vol: v, huecos: 0 }; }\n\n    // estado: {ts, q:{...}, dia:{fecha, vol:{...}, huecos}}   ahora: ts actual   q: caudales actuales (m3/s)\n    function acumular(estadoTexto, ahora, q) {\n        var st = null;\n        if (typeof estadoTexto === \"string\" && estadoTexto) { try { st = JSON.parse(estadoTexto); } catch (e) { st = null; } }\n        else if (estadoTexto && typeof estadoTexto === \"object\") { st = estadoTexto; }\n        var corte = siguienteCorte(ahora);\n        var salida = { cerrados: [], flags: [] };\n        if (!st || !st.ts || !st.dia) {\n            st = { ts: ahora, q: q, dia: nuevoDia(corte.fecha) };\n            salida.flags.push(\"INICIO_ACUMULADO\");\n            salida.estado = st; return salida;\n        }\n        if (ahora <= st.ts) {                // lectura antigua o repetida: no se integra\n            salida.flags.push(\"LECTURA_FUERA_DE_ORDEN\"); salida.estado = st; return salida;\n        }\n        var t0 = st.ts, t1 = ahora;\n        var hueco = (t1 - t0) > MAX_DT_MS;\n        if (hueco) { salida.flags.push(\"HUECO_DATOS\"); st.dia.huecos = (st.dia.huecos || 0) + 1; }\n        // tramos separados por los cortes de 08:00 que haya entre t0 y t1\n        var a = t0;\n        while (a < t1) {\n            var c = siguienteCorte(a), b = Math.min(c.ts, t1);\n            if (!hueco) {\n                for (var i = 0; i < CLAVES.length; i++) {\n                    var k = CLAVES[i];\n                    var q0 = (st.q && st.q[k] !== undefined && st.q[k] !== null) ? st.q[k] : null;\n                    var q1 = (q[k] !== undefined && q[k] !== null) ? q[k] : null;\n                    if (q0 === null || q1 === null) { continue; }\n                    var qa = q0 + (q1 - q0) * (a - t0) / (t1 - t0);\n                    var qb = q0 + (q1 - q0) * (b - t0) / (t1 - t0);\n                    st.dia.vol[k] += (qa + qb) / 2 * (b - a) / 1000;\n                }\n            }\n            if (b === c.ts && b <= t1) {      // se ha llegado a un corte: se cierra el día\n                salida.cerrados.push({ ts: c.ts, fecha: st.dia.fecha, vol: st.dia.vol, huecos: st.dia.huecos || 0 });\n                st.dia = nuevoDia(siguienteCorte(c.ts).fecha);\n            }\n            a = b;\n        }\n        st.ts = t1; st.q = q;\n        salida.estado = st;\n        return salida;\n    }\n    function telemetria(dia, sufijo) {\n        var v = {};\n        for (var i = 0; i < CLAVES.length; i++) {\n            v[\"vol_\" + NOMBRE[CLAVES[i]] + sufijo] = Math.round(dia.vol[CLAVES[i]] * 1000) / 1000;\n        }\n        return v;\n    }\n    return { acumular: acumular, telemetria: telemetria, siguienteCorte: siguienteCorte, CLAVES: CLAVES };\n})();\n\n// =====================================================================\n// PRESAS-07 · Cálculo en tiempo real de la balsa           v2.0 (+ PRESAS-08)\n// Llega: telemetría de un sensor de la balsa (nivel_m y/o apertura_df1_pct /\n// apertura_df2_pct), con el originador ya cambiado a la Balsa.\n// En metadata (nodos anteriores):\n//   ss_curva_embalse, ss_curva_aliviadero, ss_curva_desague_fondo,\n//   ss_escalado_apertura, ss_cotas_interes      (atributos de la balsa)\n//   nivel_m, apertura_df1_pct, apertura_df2_pct  (últimos valores guardados, {ts,value})\n//   q_bombeo_ls, q_desembalse_ls, q_eco_ls        (caudal_Sum de los grupos de riego)\n// Sale: telemetría a guardar en la Balsa.\n// =====================================================================\nfunction ultimo(v) {            // {\"ts\":..,\"value\":..} -> {ts, v}\n    if (v === undefined || v === null || v === \"\") { return null; }\n    var o = v;\n    if (typeof o === \"string\") { try { o = JSON.parse(o); } catch (e) { return { ts: null, v: v }; } }\n    if (o && typeof o === \"object\" && o.value !== undefined) { return { ts: parseInt(o.ts), v: o.value }; }\n    return { ts: null, v: o };\n}\nfunction n(x) { var r = parseFloat(String(x).replace(\",\", \".\")); return isFinite(r) ? r : null; }\nfunction r3(x) { return x === null ? null : Math.round(x * 1000) / 1000; }\n\nvar ts = parseInt(metadata.ts) || new Date().getTime();\nvar curvaE = metadata.ss_curva_embalse, curvaA = metadata.ss_curva_aliviadero;\nvar curvaDF = metadata.ss_curva_desague_fondo, escal = metadata.ss_escalado_apertura;\nvar cotas = []; try { cotas = JSON.parse(metadata.ss_cotas_interes || \"[]\"); } catch (e) { cotas = []; }\n\nvar antNivel = ultimo(metadata.nivel_m);\nvar nivel = (msg.nivel_m !== undefined) ? n(msg.nivel_m) : (antNivel ? n(antNivel.v) : null);\nvar ap1 = (msg.apertura_df1_pct !== undefined) ? n(msg.apertura_df1_pct) : (ultimo(metadata.apertura_df1_pct) ? n(ultimo(metadata.apertura_df1_pct).v) : null);\nvar ap2 = (msg.apertura_df2_pct !== undefined) ? n(msg.apertura_df2_pct) : (ultimo(metadata.apertura_df2_pct) ? n(ultimo(metadata.apertura_df2_pct).v) : null);\n\nvar rV = PC.volumen(curvaE, nivel), rS = PC.superficie(curvaE, nivel), rA = PC.qAliviadero(curvaA, nivel);\n// Sin dato de apertura se supone compuerta cerrada (hasta que haya sensor o formulario, PRESAS-10)\nvar rD1 = PC.qDesagueFondo(curvaDF, escal, nivel, ap1 === null ? 0 : ap1);\nvar rD2 = PC.qDesagueFondo(curvaDF, escal, nivel, ap2 === null ? 0 : ap2);\nvar extra = [];\nif (ap1 === null || ap2 === null) { extra.push(\"SIN_APERTURA_DF\"); }\n\n// % de llenado sobre el volumen a la NMN\nvar nmn = null;\nfor (var i = 0; i < cotas.length; i++) { if (cotas[i] && cotas[i].nombre === \"NMN\") { nmn = n(cotas[i].cota); } }\nvar vNMN = nmn === null ? null : PC.volumen(curvaE, nmn).valor;\nvar pct = (rV.valor !== null && vNMN) ? 100 * rV.valor / vNMN : null;\n\n// Velocidad de subida (cm/h) respecto al último nivel guardado (solo si este mensaje trae nivel)\nvar vel = null;\nif (msg.nivel_m !== undefined && nivel !== null && antNivel && antNivel.ts && n(antNivel.v) !== null) {\n    var dtH = (ts - antNivel.ts) / 3600000;\n    if (dtH > 0 && dtH <= 6) { vel = (nivel - n(antNivel.v)) * 100 / dtH; }\n    else { extra.push(\"SIN_NIVEL_ANTERIOR\"); }\n} else if (msg.nivel_m !== undefined) { extra.push(\"SIN_NIVEL_ANTERIOR\"); }\n\nfunction ls2m3s(x) { var v = n(x); return v === null ? null : v / 1000; }\nvar out = {\n    volumen_m3: r3(rV.valor), superficie_m2: r3(rS.valor), pct_llenado: r3(pct),\n    vel_ascenso_cmh: r3(vel),\n    q_aliviadero_m3s: r3(rA.valor), q_df1_m3s: r3(rD1.valor), q_df2_m3s: r3(rD2.valor),\n    q_bombeo_m3s: r3(ls2m3s(metadata.q_bombeo_ls)),\n    q_desembalse_m3s: r3(ls2m3s(metadata.q_desembalse_ls)),\n    q_eco_m3s: r3(ls2m3s(metadata.q_eco_ls)),\n    flag_calidad: PC.flagCalidad([rV, rS, rA, rD1, rD2, { flags: extra }])\n};\nif (out.q_bombeo_m3s === null) { out.flag_calidad = (out.flag_calidad === \"OK\" ? \"\" : out.flag_calidad + \",\") + \"SIN_BOMBEO\"; }\n// el dato original también se guarda\nif (msg.nivel_m !== undefined) { out.nivel_m = nivel; }\nif (msg.apertura_df1_pct !== undefined) { out.apertura_df1_pct = ap1; }\nif (msg.apertura_df2_pct !== undefined) { out.apertura_df2_pct = ap2; }\n// ---- PRESAS-08: volúmenes del día de balance ----\nvar qAhora = { q_aliviadero_m3s: rA.valor, q_df1_m3s: rD1.valor, q_df2_m3s: rD2.valor,\n               q_bombeo_m3s: ls2m3s(metadata.q_bombeo_ls), q_desembalse_m3s: ls2m3s(metadata.q_desembalse_ls),\n               q_eco_m3s: ls2m3s(metadata.q_eco_ls) };\nvar ac = AB.acumular(metadata.ss_acum_balance, ts, qAhora);\nvar hoy = AB.telemetria(ac.estado.dia, \"_hoy_m3\");\nfor (var kh in hoy) { if (hoy.hasOwnProperty(kh)) { out[kh] = hoy[kh]; } }\nif (ac.flags.length) {\n    var fl = out.flag_calidad === \"OK\" ? [] : out.flag_calidad.split(\",\");\n    for (var fi = 0; fi < ac.flags.length; fi++) { if (fl.indexOf(ac.flags[fi]) === -1) { fl.push(ac.flags[fi]); } }\n    out.flag_calidad = fl.length ? fl.join(\",\") : \"OK\";\n}\n// ThingsBoard no guarda valores null: se quitan (p.ej. vel_ascenso_cmh sin nivel anterior)\nfor (var kk in out) { if (out.hasOwnProperty(kk) && (out[kk] === null || out[kk] === undefined)) { delete out[kk]; } }\nvar telem = [{ ts: ts, values: out }];\nfor (var ci = 0; ci < ac.cerrados.length; ci++) {\n    var cv = AB.telemetria(ac.cerrados[ci], \"_dia_m3\");\n    cv.dia_balance = ac.cerrados[ci].fecha;\n    cv.huecos_dia = ac.cerrados[ci].huecos;\n    telem.push({ ts: ac.cerrados[ci].ts, values: cv });\n}\n// fuera de la metadata lo pesado (curvas), para no arrastrarlo\nvar md = {}; for (var k in metadata) { if (metadata.hasOwnProperty(k) && k.indexOf(\"ss_curva\") !== 0 && k !== \"ss_acum_balance\") { md[k] = metadata[k]; } }\nreturn { msg: { telemetria: telem, acum_balance: JSON.stringify(ac.estado) }, metadata: md, msgType: \"POST_TELEMETRY_REQUEST\" };\n",
+        "tbelScript" : "return {msg: msg, metadata: metadata, msgType: msgType};"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb71e07-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Calcular volumen, caudales y volúmenes del día",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1900,
+        "layoutY" : 330
+      },
+      "configuration" : {
+        "defaultTTL" : 0,
+        "useServerTs" : false,
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        }
+      },
+      "configurationVersion" : 1,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb74510-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Guardar en la Balsa",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1600,
+        "layoutY" : 330
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "return {msg: msg.telemetria, metadata: metadata, msgType: msgType};",
+        "tbelScript" : "return {msg: msg, metadata: metadata, msgType: msgType};"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb74511-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Telemetría a guardar",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1600,
+        "layoutY" : 520
+      },
+      "configuration" : {
+        "scriptLang" : "JS",
+        "jsScript" : "return {msg: {acum_balance: msg.acum_balance}, metadata: metadata, msgType: \"POST_ATTRIBUTES_REQUEST\"};",
+        "tbelScript" : "return {msg: msg, metadata: metadata, msgType: msgType};"
+      },
+      "configurationVersion" : 0,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb74512-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Estado del acumulado",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.transform.TbTransformMsgNode"
+    }, {
+      "additionalInfo" : {
+        "description" : "",
+        "layoutX" : 1900,
+        "layoutY" : 520
+      },
+      "configuration" : {
+        "processingSettings" : {
+          "type" : "ON_EVERY_MESSAGE"
+        },
+        "scope" : "SERVER_SCOPE",
+        "notifyDevice" : false,
+        "sendAttributesUpdatedNotification" : false,
+        "updateAttributesOnlyOnValueChange" : false
+      },
+      "configurationVersion" : 3,
+      "createdTime" : 0,
+      "debugSettings" : {
+        "allEnabled" : false,
+        "allEnabledUntil" : 0,
+        "failuresEnabled" : true
+      },
+      "externalId" : null,
+      "id" : {
+        "entityType" : "RULE_NODE",
+        "id" : "8eb74513-f481-11f1-a079-1b61606f3a11"
+      },
+      "name" : "Guardar estado (acum_balance)",
+      "queueName" : null,
+      "ruleChainId" : null,
+      "singletonMode" : false,
+      "type" : "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode"
+    } ],
     "ruleChainConnections" : null
   },
   "attributes" : {
