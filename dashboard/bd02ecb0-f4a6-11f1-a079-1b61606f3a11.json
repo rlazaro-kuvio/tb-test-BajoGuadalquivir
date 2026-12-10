@@ -1,0 +1,181 @@
+{
+  "entityType" : "DASHBOARD",
+  "entity" : {
+    "title" : "Balsas CRBG",
+    "image" : null,
+    "mobileHide" : false,
+    "mobileOrder" : null,
+    "configuration" : {
+      "description" : "PRESAS-11 · Estado de las balsas La Gitana, La Restinga y El Rosario. Pulsa una balsa para ver el detalle; abajo, las maniobras de los desagües de fondo.",
+      "widgets" : {
+        "0543a87b-ab0a-4c27-a36f-bace729fe4fe" : {
+          "typeFullFqn" : "tenant.balsas_crbg",
+          "type" : "static",
+          "sizeX" : 24,
+          "sizeY" : 16,
+          "config" : {
+            "datasources" : [ {
+              "type" : "static",
+              "name" : "function",
+              "dataKeys" : [ {
+                "name" : "f(x)",
+                "type" : "function",
+                "label" : "Random",
+                "color" : "#2196f3",
+                "settings" : { },
+                "_hash" : 0.15479322438769105,
+                "funcBody" : "var value = prevValue + Math.random() * 100 - 50;\nvar multiplier = Math.pow(10, 2 || 0);\nvar value = Math.round(value * multiplier) / multiplier;\nif (value < -1000) {\n\tvalue = -1000;\n} else if (value > 1000) {\n\tvalue = 1000;\n}\nreturn value;"
+              } ]
+            } ],
+            "timewindow" : {
+              "realtime" : {
+                "timewindowMs" : 60000
+              }
+            },
+            "showTitle" : false,
+            "backgroundColor" : "#fff",
+            "color" : "rgba(0, 0, 0, 0.87)",
+            "padding" : "0px",
+            "settings" : { },
+            "title" : "Balsas CRBG",
+            "dropShadow" : true,
+            "enableFullscreen" : true
+          },
+          "row" : 0,
+          "col" : 0,
+          "id" : "0543a87b-ab0a-4c27-a36f-bace729fe4fe"
+        },
+        "e27548aa-631c-4556-b515-a4f2b68b9382" : {
+          "typeFullFqn" : "tenant.maniobras_df",
+          "type" : "static",
+          "sizeX" : 24,
+          "sizeY" : 7,
+          "config" : {
+            "datasources" : [ {
+              "type" : "static",
+              "name" : "function",
+              "dataKeys" : [ {
+                "name" : "f(x)",
+                "type" : "function",
+                "label" : "Random",
+                "color" : "#2196f3",
+                "settings" : { },
+                "_hash" : 0.15479322438769105,
+                "funcBody" : "var value = prevValue + Math.random() * 100 - 50;\nvar multiplier = Math.pow(10, 2 || 0);\nvar value = Math.round(value * multiplier) / multiplier;\nif (value < -1000) {\n\tvalue = -1000;\n} else if (value > 1000) {\n\tvalue = 1000;\n}\nreturn value;"
+              } ]
+            } ],
+            "timewindow" : {
+              "realtime" : {
+                "timewindowMs" : 60000
+              }
+            },
+            "showTitle" : false,
+            "backgroundColor" : "#fff",
+            "color" : "rgba(0, 0, 0, 0.87)",
+            "padding" : "0px",
+            "settings" : { },
+            "title" : "Maniobras DF (presas)",
+            "dropShadow" : true,
+            "enableFullscreen" : true
+          },
+          "row" : 16,
+          "col" : 0,
+          "id" : "e27548aa-631c-4556-b515-a4f2b68b9382"
+        }
+      },
+      "states" : {
+        "default" : {
+          "name" : "Balsas CRBG",
+          "root" : true,
+          "layouts" : {
+            "main" : {
+              "widgets" : {
+                "0543a87b-ab0a-4c27-a36f-bace729fe4fe" : {
+                  "sizeX" : 24,
+                  "sizeY" : 16,
+                  "row" : 0,
+                  "col" : 0
+                },
+                "e27548aa-631c-4556-b515-a4f2b68b9382" : {
+                  "sizeX" : 24,
+                  "sizeY" : 7,
+                  "row" : 16,
+                  "col" : 0
+                }
+              },
+              "gridSettings" : {
+                "layoutType" : "default",
+                "backgroundColor" : "#eeeeee",
+                "columns" : 24,
+                "margin" : 10,
+                "outerMargin" : true,
+                "backgroundSizeMode" : "100%",
+                "minColumns" : 24,
+                "viewFormat" : "grid",
+                "autoFillHeight" : false,
+                "rowHeight" : 70,
+                "backgroundImageUrl" : null,
+                "mobileAutoFillHeight" : false,
+                "mobileRowHeight" : 70
+              }
+            }
+          }
+        }
+      },
+      "entityAliases" : { },
+      "filters" : { },
+      "timewindow" : {
+        "hideAggregation" : false,
+        "hideAggInterval" : false,
+        "hideTimezone" : false,
+        "selectedTab" : 1,
+        "history" : {
+          "historyType" : 1,
+          "fixedTimewindow" : {
+            "startTimeMs" : 1791151200000,
+            "endTimeMs" : 1791237601000
+          },
+          "interval" : 1210000,
+          "hideInterval" : false,
+          "hideLastInterval" : false,
+          "hideQuickInterval" : false
+        },
+        "aggregation" : {
+          "type" : "NONE",
+          "limit" : 25000
+        },
+        "timezone" : null
+      },
+      "settings" : {
+        "stateControllerId" : "entity",
+        "showTitle" : false,
+        "showDashboardsSelect" : false,
+        "showEntitiesSelect" : false,
+        "showDashboardTimewindow" : false,
+        "showDashboardExport" : false,
+        "toolbarAlwaysOpen" : true,
+        "titleColor" : "rgba(0,0,0,0.870588)",
+        "showDashboardLogo" : false,
+        "dashboardLogoUrl" : null,
+        "hideToolbar" : false,
+        "showFilters" : false,
+        "showUpdateDashboardImage" : false,
+        "dashboardCss" : ""
+      }
+    },
+    "name" : "Balsas CRBG",
+    "resources" : null,
+    "assignedCustomers" : null,
+    "customerId" : null,
+    "externalId" : null,
+    "id" : {
+      "entityType" : "DASHBOARD",
+      "id" : "bd02ecb0-f4a6-11f1-a079-1b61606f3a11"
+    },
+    "ownerId" : null
+  },
+  "attributes" : {
+    "SERVER_SCOPE" : [ ]
+  },
+  "calculatedFields" : [ ]
+}
