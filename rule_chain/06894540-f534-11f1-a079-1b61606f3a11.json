@@ -548,24 +548,25 @@
         "layoutY" : 650
       },
       "configuration" : {
+        "scriptLang" : "JS",
+        "alarmDetailsBuildJs" : "var details = msg; return details;",
+        "alarmDetailsBuildTbel" : null,
+        "useMessageAlarmData" : false,
+        "overwriteAlarmDetails" : true,
         "alarmType" : "${alarmType}",
         "severity" : "${alarmSeverity}",
         "propagate" : false,
-        "useMessageAlarmData" : false,
-        "overwriteAlarmDetails" : true,
-        "dynamicSeverity" : true,
-        "scriptLang" : "JS",
-        "jsScript" : "var details = msg; return details;",
-        "tbelScript" : "return msg;",
+        "relationTypes" : [ ],
         "propagateToOwner" : false,
+        "propagateToOwnerHierarchy" : null,
         "propagateToTenant" : false,
-        "relationTypes" : [ ]
+        "dynamicSeverity" : true
       },
       "configurationVersion" : 0,
       "createdTime" : 0,
       "debugSettings" : {
         "allEnabled" : false,
-        "allEnabledUntil" : 0,
+        "allEnabledUntil" : 1797579485330,
         "failuresEnabled" : true
       },
       "externalId" : null,
@@ -585,16 +586,16 @@
         "layoutY" : 800
       },
       "configuration" : {
-        "alarmType" : "${alarmType}",
         "scriptLang" : "JS",
-        "jsScript" : "var details = msg; return details;",
-        "tbelScript" : "return msg;"
+        "alarmDetailsBuildJs" : "var details = msg; return details;",
+        "alarmDetailsBuildTbel" : null,
+        "alarmType" : "${alarmType}"
       },
       "configurationVersion" : 0,
       "createdTime" : 0,
       "debugSettings" : {
         "allEnabled" : false,
-        "allEnabledUntil" : 0,
+        "allEnabledUntil" : 1797579485330,
         "failuresEnabled" : true
       },
       "externalId" : null,
